@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Eye, FileText, X } from "lucide-react";
+import { FileText, X } from "lucide-react";
+import { CredipleButton } from "@/components/ui/CredipleButton";
 
 type Filing = {
   title: string;
@@ -51,8 +52,6 @@ export default function CorporateFilings() {
     <>
       <div className="grid gap-6 lg:grid-cols-2">
         {filings.map((filing) => {
-          const fileUrl = `/corporate-secretarial/${encodeURIComponent(filing.fileName)}`;
-
           return (
             <article
               key={`${filing.title}-${filing.year}`}
@@ -106,32 +105,14 @@ export default function CorporateFilings() {
                 className="border-t px-5 py-4 sm:px-6"
                 style={{ borderColor: "var(--border-subtle)" }}
               >
-                <div className="flex flex-wrap gap-3">
-                  <button
-                    type="button"
+                <div>
+                  <CredipleButton
+                    size="sm"
                     onClick={() => setActiveFiling(filing)}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-opacity hover:opacity-80"
-                    style={{
-                      background: "var(--accent-color)",
-                      color: "#FFFFFF",
-                    }}
+                    className="h-10 shrink-0 rounded-lg px-5 font-semibold"
                   >
-                    <Eye className="h-4 w-4" aria-hidden="true" />
                     View PDF
-                  </button>
-                  <a
-                    href={fileUrl}
-                    download
-                    className="inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold no-underline transition-opacity hover:opacity-80"
-                    style={{
-                      background: "var(--card-inner)",
-                      color: "var(--text-primary)",
-                      border: "1px solid var(--border-subtle)",
-                    }}
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download
-                  </a>
+                  </CredipleButton>
                 </div>
               </div>
             </article>
@@ -169,20 +150,7 @@ export default function CorporateFilings() {
                   {activeFiling.title} — FY {activeFiling.year}
                 </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={`/corporate-secretarial/${encodeURIComponent(activeFiling.fileName)}`}
-                  download
-                  className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-semibold no-underline"
-                  style={{
-                    background: "var(--card-inner)",
-                    color: "var(--text-primary)",
-                    border: "1px solid var(--border-subtle)",
-                  }}
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">Download</span>
-                </a>
+              <div className="flex shrink-0 items-center">
                 <button
                   type="button"
                   onClick={() => setActiveFiling(null)}
@@ -200,7 +168,7 @@ export default function CorporateFilings() {
               </div>
             </div>
             <iframe
-              src={`/corporate-secretarial/${encodeURIComponent(activeFiling.fileName)}#toolbar=1&navpanes=0`}
+              src={`/corporate-secretarial/${encodeURIComponent(activeFiling.fileName)}#toolbar=0&navpanes=0`}
               title={`${activeFiling.title} FY ${activeFiling.year} PDF preview`}
               className="h-full w-full flex-1 bg-white"
             />

@@ -48,6 +48,7 @@ export default function Footer() {
       <div className="mx-auto max-w-[1260px] p-8 sm:px-6 md:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:justify-between lg:gap-40 lg:items-center">
           {/* Brand */}
+
           <div className="max-w-[420px] shrink-0">
             <Link
               href="/"
@@ -87,7 +88,10 @@ export default function Footer() {
 
           </div>
 
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+            <div className="lg:block hidden">
+
+            </div>
             <div>
               {/* <h4
                 className={cn(
