@@ -33,7 +33,7 @@ export default function About() {
     <>
       <section
         id="about"
-        className="relative scroll-mt-20 overflow-hidden section-py sm:scroll-mt-24"
+        className="relative scroll-mt-20 overflow-hidden section-py sm:scroll-mt-24 md:mt-0 mt-10"
         style={{ background: isDark ? '#000000' : '#FFFFFF' }}
       >
         <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6">
