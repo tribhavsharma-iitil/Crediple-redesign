@@ -110,7 +110,7 @@ export default function Testimonials() {
             {items.map((item) => (
               <HomeItem key={item.name} variants={homeFadeUp} className="h-full">
                 <article
-                  className="relative flex h-full flex-col p-6 text-left sm:p-7 border"
+                  className="relative flex h-full flex-col p-4 text-left sm:p-7 border"
                   style={{
                     background: isDark ? 'transparent' : homeLight.bgAlt,
                     backdropFilter: isDark ? "blur(324px)" : "none",
@@ -142,7 +142,7 @@ export default function Testimonials() {
                   />
 
                   <p
-                    className="mt-4 text-sm font-bold"
+                    className="mt-2 text-sm font-bold"
                     style={{ color: isDark ? "#FFFFFF" : homeLight.heading }}
                   >
                     {item.name}

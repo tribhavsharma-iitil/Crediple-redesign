@@ -26,7 +26,7 @@ export default function Timeline() {
       style={{ background: isDark ? C.bg : "#FFFFFF" }}
     >
       <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6">
-        <HomeReveal variants={homeFadeUp} className="mb-10 text-center sm:mb-14">
+        <HomeReveal variants={homeFadeUp} className="mb-10 md:text-center sm:mb-14">
           <h2
             className="font-heading mb-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
             style={{ color: isDark ? C.text : homeLight.heading }}

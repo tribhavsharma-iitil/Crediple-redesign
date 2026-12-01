@@ -119,7 +119,7 @@ function BrandBlock({
           className={imageLeft ? "order-2 lg:order-2" : "order-2 lg:order-1"}
         >
           <div
-            className="relative flex h-full flex-col px-10 p-8 justify-between"
+            className="relative flex h-full flex-col md:px-10 p-6 md:p-8 justify-between"
             style={{ background: 'transparent' }}
           >
             <div className="mb-8 flex justify-between items-center">

@@ -45,7 +45,7 @@ export default function Footer() {
         borderColor: isDark ? "rgba(255,255,255,0.06)" : "#E2E8F0",
       }}
     >
-      <div className="mx-auto max-w-[1260px] p-8 sm:px-6 md:px-8">
+      <div className="mx-auto max-w-[1260px] md:py-10 py-6 px-6 md:px-8">
         <div className="flex flex-col gap-4 lg:flex-row lg:justify-between lg:gap-40 lg:items-center">
           {/* Brand */}
 

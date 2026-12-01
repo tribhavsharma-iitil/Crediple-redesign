@@ -61,7 +61,7 @@ export default function Insights() {
                     initial="hidden"
                     whileInView="visible"
                     viewport={viewport}
-                    className="grid grid-cols-1 gap-6 md:grid-cols-3"
+                    className="grid grid-cols-1 gap-4 md:grid-cols-3"
                 >
                     {posts.map((post) => (
                         <HomeItem key={post.id} variants={homeFadeUp}>

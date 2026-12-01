@@ -30,7 +30,7 @@ export default function SolutionsDomains() {
     >
       <div className="">
         <div className="w-full max-w-[1260px] mx-auto px-4 sm:px-6">
-          <HomeReveal variants={homeFadeUp} className="mb-8 text-center sm:mb-10 md:mb-12">
+          <HomeReveal variants={homeFadeUp} className="mb-8 md:text-center sm:mb-10 md:mb-12">
             <h2
               className="font-heading mb-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
               style={{ color: isDark ? "#ffffff" : homeLight.heading }}

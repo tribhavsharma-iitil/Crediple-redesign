@@ -24,7 +24,7 @@ export default function AboutPhilosophy() {
     >
       <div className="">
         <div className="relative z-10 mx-auto w-full max-w-[1260px] px-4 sm:px-6">
-          <HomeReveal variants={homeFadeLeft} className="mb-8 sm:mb-10">
+          <HomeReveal variants={homeFadeLeft} className="mb-6 sm:mb-10">
             <h2
               className="font-heading mb-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
               style={{ color: isDark ? '#FFFFFF' : "#0F172A" }}
@@ -56,7 +56,7 @@ export default function AboutPhilosophy() {
           {philosophy.pillars.map((item) => (
             <HomeItem key={item.title} variants={homeFadeUp}>
               <div
-                className="h-full p-6 lg:py-14 py-10"
+                className="h-full p-6 lg:py-14 py-8"
                 style={{ background: isDark ? '#FFFFFF0A' : "#F8FAFC" }}
               >
                 <span

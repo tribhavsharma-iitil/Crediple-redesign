@@ -92,7 +92,7 @@ export default function BlogPostView({
                     />
                     {/* <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/75 to-black" /> */}
                 </div>
-                <main className="py-20" style={{ background: isDark ? "#000000" : "#FFFFFF" }}>
+                <main className="md:py-20 py-10" style={{ background: isDark ? "#000000" : "#FFFFFF" }}>
                     <div className="mx-auto flex max-w-[1260px] flex-col gap-10 px-4 sm:px-6 lg:flex-row lg:items-start">
                         <aside className="w-full shrink-0 lg:sticky lg:top-28 lg:w-[320px]">
                             <div

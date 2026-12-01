@@ -21,7 +21,7 @@ export default function CtaBanner() {
       className="relative overflow-hidden"
       style={{ background: isDark ? "#000000" : "#0047AB" }}
     >
-      <div className="mx-auto flex w-full max-w-[1260px] flex-col items-start gap-6 px-4 py-10 sm:px-6 sm:py-12 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-[1260px] flex-col items-start gap-6 px-4 py-6 sm:px-6 sm:py-12 md:flex-row md:items-center md:justify-between">
         <HomeReveal variants={homeFadeUp}>
           <h2 className="font-heading text-left text-2xl text-[#FFFFFF] leading-[1] sm:text-3xl md:text-4xl lg:text-6xl">
             {TITLE_LINE_1}

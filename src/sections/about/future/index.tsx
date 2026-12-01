@@ -25,7 +25,7 @@ export default function AboutFuture() {
       style={{ background: isDark ? C.bg : "#FFFFFF" }}
     >
       <div className="w-full max-w-[1260px] mx-auto px-4 text-center sm:px-6">
-        <HomeReveal variants={homeFadeUp}>
+        <HomeReveal className="md:text-center text-left" variants={homeFadeUp}>
           <h2
             className="font-heading mb-3 text-3xl font-black tracking-tight sm:text-4xl md:text-5xl lg:text-6xl mb-4 text-align-center md:max-w-2xl md:mx-auto"
             style={{ color: isDark ? '#ffffff' : "#0F172A" }}

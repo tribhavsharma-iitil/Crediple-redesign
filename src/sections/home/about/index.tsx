@@ -74,7 +74,7 @@ export default function About() {
             ).map((item, i) => (
               <HomeItem key={item.key} variants={aboutCardReveal}>
                 <div
-                  className={`h-full p-8 sm:p-10 lg:p-12 ${
+                  className={`h-full p-6 sm:p-10 lg:p-12 ${
                     i === 0
                       ? "border-b sm:border-b-0 sm:border-r"
                       : "border-t sm:border-t-0 sm:border-l"

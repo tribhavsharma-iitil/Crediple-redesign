@@ -172,7 +172,7 @@ export default function Brands() {
 
               const inner = (
                 <>
-                  <div className="mb-5 flex w-full items-center justify-end sm:mb-10">
+                  <div className="mb-5 flex w-full items-center justify-end sm:mb-6">
                     <Image
                       src={isDark ? brand.iconDark : brand.icon}
                       alt={brand.name}
