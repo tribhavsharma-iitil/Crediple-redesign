@@ -264,7 +264,7 @@ export default function Hero() {
 
           <motion.h1
             variants={heroItem}
-            className="font-heading mb-2.5 px-1 text-[2rem] leading-[1.15] font-[800] tracking-tight sm:mb-5 sm:text-4xl md:mb-6 md:text-5xl lg:text-6xl leading-[1]"
+            className="font-heading mb-2.5 px-1 text-[2rem] leading-[1.15] font-[800] tracking-tight sm:mb-5 sm:text-4xl md:mb-6 md:text-5xl lg:text-6xl leading-[1] md:mt-0 mt-40"
             style={{ color: isDark ? "#FFFFFF" : homeLight.heading }}
           >
             {hero.titleLine1}
