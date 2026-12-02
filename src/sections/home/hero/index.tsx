@@ -172,7 +172,7 @@ export default function Hero() {
             aria-hidden
             onLoadedData={() => setVideoReady(true)}
             className={cn(
-              "pointer-events-none absolute inset-0 z-[0] h-full w-full object-cover !top-[2rem] transition-opacity duration-500",
+              "home-hero-background-video pointer-events-none absolute inset-0 z-[0] h-full w-full object-cover !top-[2rem] transition-opacity duration-500",
               isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
               videoReady ? "opacity-100" : "opacity-0",
             )}
@@ -194,7 +194,7 @@ export default function Hero() {
             aria-hidden
             onLoadedData={() => setVideoReady(true)}
             className={cn(
-              "pointer-events-none absolute lg:top-18 md:top-14 inset-0 z-[0] w-full object-contain md:left-0 lg:!h-[80vh] md:!h-[80vh] transition-opacity duration-500",
+              "home-hero-background-video pointer-events-none absolute lg:top-18 md:top-14 inset-0 z-[0] w-full object-contain md:left-0 lg:!h-[80vh] md:!h-[80vh] transition-opacity duration-500",
               isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
               videoReady ? "opacity-100" : "opacity-0",
             )}

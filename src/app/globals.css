@@ -368,6 +368,12 @@ body::after  { display: none !important; }
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;     /* Firefox */
 }
+
+.home-hero-background-video::-webkit-media-controls-start-playback-button {
+  display: none;
+  -webkit-appearance: none;
+}
+
 /* ============================================================
    UTILITY CLASSES
    ============================================================ */
