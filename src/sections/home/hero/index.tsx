@@ -177,6 +177,7 @@ export default function Hero() {
               videoReady ? "opacity-100" : "opacity-0",
             )}
             autoPlay
+            controls={false}
             muted
             loop
             playsInline
@@ -199,6 +200,7 @@ export default function Hero() {
               videoReady ? "opacity-100" : "opacity-0",
             )}
             autoPlay
+            controls={false}
             muted
             loop
             playsInline

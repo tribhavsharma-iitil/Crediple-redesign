@@ -369,8 +369,14 @@ body::after  { display: none !important; }
   scrollbar-width: none;     /* Firefox */
 }
 
+.home-hero-background-video::-webkit-media-controls,
+.home-hero-background-video::-webkit-media-controls-enclosure,
+.home-hero-background-video::-webkit-media-controls-panel,
+.home-hero-background-video::-webkit-media-controls-overlay-play-button,
+.home-hero-background-video::-webkit-media-controls-play-button,
 .home-hero-background-video::-webkit-media-controls-start-playback-button {
-  display: none;
+  display: none !important;
+  opacity: 0 !important;
   -webkit-appearance: none;
 }
 
