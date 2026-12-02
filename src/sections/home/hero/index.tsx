@@ -42,7 +42,6 @@ export default function Hero() {
   const { phase } = useIntroPhase();
   const { heroStagger } = useHomeMotion();
   const [showYaka, setShowYaka] = useState(true);
-  const [videoMounted, setVideoMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -73,18 +72,12 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    // Next's SSR markup for <video muted> doesn't serialize the `muted`
-    // attribute, so the browser's first paint sees an unmuted autoplay
-    // video, blocks it, and flashes the play button. Only mount the
-    // <video> client-side so React creates it fresh (sets .muted for
-    // real from the start) instead of hydrating the unmuted SSR markup.
-    setVideoMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!videoMounted) return;
     const video = videoRef.current;
     if (!video) return;
+
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      setVideoReady(true);
+    }
 
     video.muted = true;
     video.defaultMuted = true;
@@ -117,7 +110,7 @@ export default function Hero() {
     };
     // isMobile is included because switching source swaps in a new
     // <video> node (via key) that needs its own muted+play kick.
-  }, [videoMounted, isMobile]);
+  }, [isDark, isMobile]);
 
   const showStaticLogo = phase === "ready" && showYaka;
 
@@ -164,55 +157,55 @@ export default function Hero() {
       /> */}
 
       {/* Background video — dedicated mobile crop below md, contained globe above it */}
-      {videoMounted ? (
-        isMobile ? (
-          <video
-            key={isDark ? "hero-video-mobile-dark" : "hero-video-mobile-light"}
-            ref={videoRef}
-            aria-hidden
-            onLoadedData={() => setVideoReady(true)}
-            className={cn(
-              "home-hero-background-video pointer-events-none absolute inset-0 z-[0] h-full w-full object-cover !top-[2rem] transition-opacity duration-500",
-              isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
-              videoReady ? "opacity-100" : "opacity-0",
-            )}
-            autoPlay
-            controls={false}
-            muted
-            loop
-            playsInline
-            webkit-playsinline="true"
-          >
-            <source
-              src={isDark ? "/videos/bg_hero_mobile.mp4" : "/videos/bg_hero_mobile_light.mp4"}
-              type="video/mp4"
-            />
-          </video>
-        ) : (
-          <video
-            key={isDark ? "hero-video-desktop-dark" : "hero-video-desktop-light"}
-            ref={videoRef}
-            aria-hidden
-            onLoadedData={() => setVideoReady(true)}
-            className={cn(
-              "home-hero-background-video pointer-events-none absolute lg:top-18 md:top-14 inset-0 z-[0] w-full object-contain md:left-0 lg:!h-[80vh] md:!h-[80vh] transition-opacity duration-500",
-              isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
-              videoReady ? "opacity-100" : "opacity-0",
-            )}
-            autoPlay
-            controls={false}
-            muted
-            loop
-            playsInline
-            webkit-playsinline="true"
-          >
-            <source
-              src={isDark ? "/videos/hero_bg.mp4" : "/videos/hero_bg_light.mp4"}
-              type="video/mp4"
-            />
-          </video>
-        )
-      ) : null}
+      {isMobile ? (
+        <video
+          key={isDark ? "hero-video-mobile-dark" : "hero-video-mobile-light"}
+          ref={videoRef}
+          aria-hidden
+          onLoadedData={() => setVideoReady(true)}
+          className={cn(
+            "home-hero-background-video pointer-events-none absolute inset-0 z-[0] h-full w-full object-cover !top-[2rem] transition-opacity duration-500",
+            isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
+            videoReady ? "opacity-100" : "opacity-0",
+          )}
+          autoPlay
+          controls={false}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          webkit-playsinline="true"
+        >
+          <source
+            src={isDark ? "/videos/bg_hero_mobile.mp4" : "/videos/bg_hero_mobile_light.mp4"}
+            type="video/mp4"
+          />
+        </video>
+      ) : (
+        <video
+          key={isDark ? "hero-video-desktop-dark" : "hero-video-desktop-light"}
+          ref={videoRef}
+          aria-hidden
+          onLoadedData={() => setVideoReady(true)}
+          className={cn(
+            "home-hero-background-video pointer-events-none absolute lg:top-18 md:top-14 inset-0 z-[0] w-full object-contain md:left-0 lg:!h-[80vh] md:!h-[80vh] transition-opacity duration-500",
+            isDark ? "!bg-[#000000]" : "!bg-[#FFFFFF]",
+            videoReady ? "opacity-100" : "opacity-0",
+          )}
+          autoPlay
+          controls={false}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          webkit-playsinline="true"
+        >
+          <source
+            src={isDark ? "/videos/hero_bg.mp4" : "/videos/hero_bg_light.mp4"}
+            type="video/mp4"
+          />
+        </video>
+      )}
 
       {/* Overlay image layered on top of the video */}
       {/* <div
