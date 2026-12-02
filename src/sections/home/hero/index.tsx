@@ -79,11 +79,17 @@ export default function Hero() {
       setVideoReady(true);
     }
 
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
     video.muted = true;
     video.defaultMuted = true;
+    video.playsInline = true;
 
     const tryPlay = () => {
-      video.play().catch(() => { });
+      video.play().catch((error: unknown) => {
+        console.warn("Home hero video autoplay was rejected by the browser.", error);
+      });
     };
 
     tryPlay();
